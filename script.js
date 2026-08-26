@@ -1,19 +1,62 @@
 document.addEventListener('DOMContentLoaded', () => {
   // 1. LÓGICA DEL MENÚ DE 3 RAYITAS (HAMBURGUESA)
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navMenu = document.querySelector('.nav-menu');
+  // Busca por la clase o por el ID "nav-menu" que tienes en tu HTML
+  const menuToggle = document.querySelector('.menu-toggle') || document.querySelector('.nav-toggle') || document.querySelector('.hamburger');
+  const navMenu = document.getElementById('nav-menu') || document.querySelector('.nav-menu');
 
   if (menuToggle && navMenu) {
-    menuToggle.addEventListener('click', () => {
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
       navMenu.classList.toggle('active');
       menuToggle.classList.toggle('active');
     });
   }
 
-  // Cierra el menú automáticamente al hacer clic en cualquier opción
-  const navLinks = document.querySelectorAll('.nav-menu a');
+  // Cierra el menú al hacer clic fuera de él
+  document.addEventListener('click', (e) => {
+    if (navMenu && navMenu.classList.contains('active')) {
+      if (!navMenu.contains(e.target) && (!menuToggle || !menuToggle.contains(e.target))) {
+        navMenu.classList.remove('active');
+        if (menuToggle) menuToggle.classList.remove('active');
+      }
+    }
+  });
+
+  // 2. NAVEGACIÓN Y CAMBIO DE MÓDULOS DESDE EL MENÚ DESPLEGABLE
+  const mainTabs = document.querySelectorAll('.main-tab-btn');
+  const modulePanels = document.querySelectorAll('.module-content-panel');
+
+  function activarModulo(modId) {
+    // Normalizar ID (por si viene "modulo-1" o "mod-1")
+    const cleanId = modId.replace('modulo-', 'mod-');
+
+    mainTabs.forEach(t => {
+      if (t.getAttribute('data-module') === cleanId) {
+        t.classList.add('active');
+      } else {
+        t.classList.remove('active');
+      }
+    });
+
+    modulePanels.forEach(panel => {
+      if (panel.id === cleanId) {
+        panel.classList.add('active');
+      } else {
+        panel.classList.remove('active');
+      }
+    });
+  }
+
+  // 3. EVENTO DE CLIC EN LOS ENLACES DEL MENÚ DESPLEGABLE
+  const navLinks = document.querySelectorAll('#nav-menu a');
   navLinks.forEach(link => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (e) => {
+      const targetMod = link.getAttribute('data-target');
+      if (targetMod) {
+        activarModulo(targetMod);
+      }
+
+      // Cerrar menú móvil al seleccionar
       if (navMenu && navMenu.classList.contains('active')) {
         navMenu.classList.remove('active');
         if (menuToggle) menuToggle.classList.remove('active');
@@ -21,28 +64,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 2. CAMBIO DE MÓDULOS PRINCIPALES (PESTAÑAS SUPERIORES 1, 2, 3, 4)
-  const mainTabs = document.querySelectorAll('.main-tab-btn');
-  const modulePanels = document.querySelectorAll('.module-content-panel');
-
+  // 4. CAMBIO DE MÓDULOS PRINCIPALES (PESTAÑAS SUPERIORES 1, 2, 3, 4)
   mainTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const targetModule = tab.getAttribute('data-module');
-
-      mainTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-
-      modulePanels.forEach(panel => {
-        if (panel.id === targetModule) {
-          panel.classList.add('active');
-        } else {
-          panel.classList.remove('active');
-        }
-      });
+      activarModulo(targetModule);
     });
   });
 
-  // 3. CAMBIO DE SUBMÓDULOS Y VIDEOS EN PC
+  // 5. CAMBIO DE SUBMÓDULOS Y VIDEOS EN PC
   modulePanels.forEach(panel => {
     const submoduleCards = panel.querySelectorAll('.submodule-card');
     const mainVideo = panel.querySelector('.mainDesktopVideo');
@@ -70,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 4. FUNCIONALIDAD DEL MODAL DE VIDEO EN MÓVIL
+// 6. FUNCIONALIDAD DEL MODAL DE VIDEO EN MÓVIL
 function openVideoModal(videoSrc, title) {
   const modal = document.getElementById('videoModal');
   const modalPlayer = document.getElementById('modalVideoPlayer');

@@ -1147,3 +1147,10 @@ body {
   z-index: 1000;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
+
+/* Asegurar visibilidad del menú desplegable cuando está activo */
+#nav-menu.active,
+.nav-menu.active {
+  display: flex !important;
+  flex-direction: column;
+}
