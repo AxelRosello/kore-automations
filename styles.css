@@ -1133,3 +1133,17 @@ body {
 .module-content-panel.active {
   display: block;
 }
+
+/* Corrección de despliegue del menú hamburguesa / 3 rayitas */
+.nav-menu.active {
+  display: flex !important;
+  flex-direction: column;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: #0b132b; /* Ajusta al color de fondo de tu nav */
+  padding: 1rem 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
