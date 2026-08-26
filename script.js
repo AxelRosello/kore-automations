@@ -1,33 +1,36 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. LÓGICA DEL MENÚ DE 3 RAYITAS (HAMBURGUESA)
-  // Busca por la clase o por el ID "nav-menu" que tienes en tu HTML
-  const menuToggle = document.querySelector('.menu-toggle') || document.querySelector('.nav-toggle') || document.querySelector('.hamburger');
+  // 1. MENÚ DESPLEGABLE DE MÓDULOS EN PC (botón de 3 rayitas / modulosDropdownBtn)
+  const modulosBtn = document.getElementById('modulosDropdownBtn');
   const navMenu = document.getElementById('nav-menu') || document.querySelector('.nav-menu');
 
-  if (menuToggle && navMenu) {
-    menuToggle.addEventListener('click', (e) => {
+  if (modulosBtn && navMenu) {
+    modulosBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       navMenu.classList.toggle('active');
-      menuToggle.classList.toggle('active');
+    });
+
+    // Cerrar el menú si se hace clic fuera de él
+    document.addEventListener('click', (e) => {
+      if (!navMenu.contains(e.target) && !modulosBtn.contains(e.target)) {
+        navMenu.classList.remove('active');
+      }
     });
   }
 
-  // Cierra el menú al hacer clic fuera de él
-  document.addEventListener('click', (e) => {
-    if (navMenu && navMenu.classList.contains('active')) {
-      if (!navMenu.contains(e.target) && (!menuToggle || !menuToggle.contains(e.target))) {
-        navMenu.classList.remove('active');
-        if (menuToggle) menuToggle.classList.remove('active');
-      }
-    }
-  });
+  // 2. MENÚ HAMBURGUESA PARA MÓVIL (si existe otro botón en móvil)
+  const mobileToggle = document.querySelector('.menu-toggle') || document.querySelector('.nav-toggle');
+  if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      navMenu.classList.toggle('active');
+    });
+  }
 
-  // 2. NAVEGACIÓN Y CAMBIO DE MÓDULOS DESDE EL MENÚ DESPLEGABLE
+  // 3. CAMBIO DE MÓDULOS DESDE EL MENÚ DESPLEGABLE
   const mainTabs = document.querySelectorAll('.main-tab-btn');
   const modulePanels = document.querySelectorAll('.module-content-panel');
 
   function activarModulo(modId) {
-    // Normalizar ID (por si viene "modulo-1" o "mod-1")
     const cleanId = modId.replace('modulo-', 'mod-');
 
     mainTabs.forEach(t => {
@@ -47,24 +50,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. EVENTO DE CLIC EN LOS ENLACES DEL MENÚ DESPLEGABLE
-  const navLinks = document.querySelectorAll('#nav-menu a');
+  const navLinks = document.querySelectorAll('#nav-menu a, .nav-menu a');
   navLinks.forEach(link => {
     link.addEventListener('click', (e) => {
       const targetMod = link.getAttribute('data-target');
       if (targetMod) {
         activarModulo(targetMod);
       }
-
-      // Cerrar menú móvil al seleccionar
-      if (navMenu && navMenu.classList.contains('active')) {
+      if (navMenu) {
         navMenu.classList.remove('active');
-        if (menuToggle) menuToggle.classList.remove('active');
       }
     });
   });
 
-  // 4. CAMBIO DE MÓDULOS PRINCIPALES (PESTAÑAS SUPERIORES 1, 2, 3, 4)
+  // 4. CAMBIO DE MÓDULOS DESDE LAS PESTAÑAS
   mainTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const targetModule = tab.getAttribute('data-module');
@@ -100,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 6. FUNCIONALIDAD DEL MODAL DE VIDEO EN MÓVIL
+// 6. MODAL DE VIDEO EN MÓVIL
 function openVideoModal(videoSrc, title) {
   const modal = document.getElementById('videoModal');
   const modalPlayer = document.getElementById('modalVideoPlayer');
