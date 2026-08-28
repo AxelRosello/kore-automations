@@ -1,32 +1,34 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. MENÚ DESPLEGABLE DE MÓDULOS EN PC (botón de 3 rayitas / modulosDropdownBtn)
+  const navMenu = document.getElementById('nav-menu');
   const modulosBtn = document.getElementById('modulosDropdownBtn');
-  const navMenu = document.getElementById('nav-menu') || document.querySelector('.nav-menu');
+  const hamburgerBtn = document.getElementById('hamburger');
 
-  if (modulosBtn && navMenu) {
-    modulosBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
+  // Función para alternar el menú
+  function toggleMenu(e) {
+    if (e) e.stopPropagation();
+    if (navMenu) {
       navMenu.classList.toggle('active');
-    });
+    }
+    if (hamburgerBtn) {
+      hamburgerBtn.classList.toggle('active');
+    }
+  }
 
-    // Cerrar el menú si se hace clic fuera de él
-    document.addEventListener('click', (e) => {
-      if (!navMenu.contains(e.target) && !modulosBtn.contains(e.target)) {
+  // Escuchar clics en ambos botones
+  if (modulosBtn) modulosBtn.addEventListener('click', toggleMenu);
+  if (hamburgerBtn) hamburgerBtn.addEventListener('click', toggleMenu);
+
+  // Cerrar el menú al hacer clic fuera de él
+  document.addEventListener('click', (e) => {
+    if (navMenu && navMenu.classList.contains('active')) {
+      if (!navMenu.contains(e.target) && (!modulosBtn || !modulosBtn.contains(e.target)) && (!hamburgerBtn || !hamburgerBtn.contains(e.target))) {
         navMenu.classList.remove('active');
+        if (hamburgerBtn) hamburgerBtn.classList.remove('active');
       }
-    });
-  }
+    }
+  });
 
-  // 2. MENÚ HAMBURGUESA PARA MÓVIL (si existe otro botón en móvil)
-  const mobileToggle = document.querySelector('.menu-toggle') || document.querySelector('.nav-toggle');
-  if (mobileToggle && navMenu) {
-    mobileToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      navMenu.classList.toggle('active');
-    });
-  }
-
-  // 3. CAMBIO DE MÓDULOS DESDE EL MENÚ DESPLEGABLE
+  // Navegación y cambio de módulos
   const mainTabs = document.querySelectorAll('.main-tab-btn');
   const modulePanels = document.querySelectorAll('.module-content-panel');
 
@@ -50,9 +52,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const navLinks = document.querySelectorAll('#nav-menu a, .nav-menu a');
+  // Clics en enlaces del menú (Móviles y PC)
+  const navLinks = document.querySelectorAll('#nav-menu a, .dropdown-item');
   navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
+    link.addEventListener('click', () => {
       const targetMod = link.getAttribute('data-target');
       if (targetMod) {
         activarModulo(targetMod);
@@ -60,10 +63,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (navMenu) {
         navMenu.classList.remove('active');
       }
+      if (hamburgerBtn) {
+        hamburgerBtn.classList.remove('active');
+      }
     });
   });
 
-  // 4. CAMBIO DE MÓDULOS DESDE LAS PESTAÑAS
+  // Clics en las pestañas principales del cuerpo de la página
   mainTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const targetModule = tab.getAttribute('data-module');
@@ -71,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. CAMBIO DE SUBMÓDULOS Y VIDEOS EN PC
+  // Reproductor de video en versión Escritorio (PC)
   modulePanels.forEach(panel => {
     const submoduleCards = panel.querySelectorAll('.submodule-card');
     const mainVideo = panel.querySelector('.mainDesktopVideo');
@@ -99,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-// 6. MODAL DE VIDEO EN MÓVIL
+// Funciones para el Modal de Video en Celular
 function openVideoModal(videoSrc, title) {
   const modal = document.getElementById('videoModal');
   const modalPlayer = document.getElementById('modalVideoPlayer');

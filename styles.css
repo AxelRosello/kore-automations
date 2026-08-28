@@ -1187,3 +1187,25 @@ body {
   background-color: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
 }
+
+/* Posicionamiento y visualización del menú en móviles */
+@media (max-width: 768px) {
+  #nav-menu {
+    display: none;
+  }
+
+  #nav-menu.active {
+    display: flex !important;
+    flex-direction: column;
+    position: fixed;
+    top: 70px; /* Ajustar según la altura del header */
+    left: 0;
+    width: 100%;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    background-color: #0b132b;
+    padding: 20px;
+    z-index: 99999;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  }
+}
