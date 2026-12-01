@@ -16,54 +16,54 @@
 <body>
 
   <header class="header">
-  <div class="container nav-container">
-    <div class="brand-group" style="display: flex; align-items: center; gap: 15px;">
-      <a href="#" class="logo">
-        <img src="LOGO.jpg" alt="Kore Automations Logo" class="logo-img">
-      </a>
+    <div class="container nav-container">
+      <div class="brand-group" style="display: flex; align-items: center; gap: 15px;">
+        <a href="#" class="logo">
+          <img src="LOGO.jpg" alt="Kore Automations Logo" class="logo-img">
+        </a>
 
-      <!-- Menú desplegable de Módulos (SOLO VISIBLE EN PC) -->
-      <div class="dropdown-modulos desktop-only" style="position: relative;">
-        <button class="btn-modulos-toggle" id="modulosDropdownBtn" aria-label="Abrir Módulos">
-          <span class="hamburger-icon">☰</span>
-          <span class="btn-text">Módulos</span>
-        </button>
-        
-        <div class="dropdown-menu-content" id="modulosDropdownContent">
-          <a href="#soluciones" class="dropdown-item solution-link" data-target="modulo-1"><strong>Módulo 1:</strong> Gestión de Activos Críticos & Operaciones Mineras</a>
-          <a href="#soluciones" class="dropdown-item solution-link" data-target="modulo-2"><strong>Módulo 2:</strong> Motor de Conciliación, Finanzas & Cobranzas Masivas</a>
-          <a href="#soluciones" class="dropdown-item solution-link" data-target="modulo-3"><strong>Módulo 3:</strong> Cadena de Suministros, Viáticos & Control Logístico</a>
-          <a href="#soluciones" class="dropdown-item solution-link" data-target="modulo-4"><strong>Módulo 4:</strong> Integración de Sistemas, APIs & Arquitectura</a>
+        <!-- Menú desplegable de Módulos (SOLO VISIBLE EN PC) -->
+        <div class="dropdown-modulos desktop-only" style="position: relative;">
+          <button class="btn-modulos-toggle" id="modulosDropdownBtn" aria-label="Abrir Módulos">
+            <span class="hamburger-icon">☰</span>
+            <span class="btn-text">Módulos</span>
+          </button>
+          
+          <div class="dropdown-menu-content" id="modulosDropdownContent">
+            <a href="#soluciones" class="dropdown-item solution-link" data-target="modulo-1"><strong>Módulo 1:</strong> Gestión de Activos Críticos & Operaciones Mineras</a>
+            <a href="#soluciones" class="dropdown-item solution-link" data-target="modulo-2"><strong>Módulo 2:</strong> Motor de Conciliación, Finanzas & Cobranzas Masivas</a>
+            <a href="#soluciones" class="dropdown-item solution-link" data-target="modulo-3"><strong>Módulo 3:</strong> Cadena de Suministros, Viáticos & Control Logístico</a>
+            <a href="#soluciones" class="dropdown-item solution-link" data-target="modulo-4"><strong>Módulo 4:</strong> Integración de Sistemas, APIs & Arquitectura</a>
+          </div>
         </div>
       </div>
+
+      <!-- Navegación Principal (Hamburguesa en Móvil) -->
+      <nav class="nav-menu" id="nav-menu">
+        <!-- Módulos visibles dentro del menú desplegable móvil -->
+        <div class="mobile-only mobile-modulos-group">
+          <span class="mobile-section-title">MÓDULOS DE SOLUCIONES</span>
+          <a href="#soluciones" class="nav-link solution-link" data-target="modulo-1">• Módulo 1: Activos Críticos & Mina</a>
+          <a href="#soluciones" class="nav-link solution-link" data-target="modulo-2">• Módulo 2: Conciliación & Finanzas</a>
+          <a href="#soluciones" class="nav-link solution-link" data-target="modulo-3">• Módulo 3: Cadena de Suministros</a>
+          <a href="#soluciones" class="nav-link solution-link" data-target="modulo-4">• Módulo 4: Integración & APIs</a>
+          <hr class="mobile-divider">
+        </div>
+
+        <a href="#soluciones" class="nav-link">Soluciones</a>
+        <a href="#problematica" class="nav-link">Beneficios</a>
+        <a href="#metodologia" class="nav-link">Metodología</a>
+        <a href="#casos-de-exito" class="nav-link">Casos de Éxito</a>
+        <a href="#contacto" class="btn btn-secondary nav-btn">Contacto</a>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
-
-    <!-- Navegación Principal (Hamburguesa en Móvil) -->
-    <nav class="nav-menu" id="nav-menu">
-      <!-- Módulos visibles dentro del menú desplegable móvil -->
-      <div class="mobile-only mobile-modulos-group">
-        <span class="mobile-section-title">MÓDULOS DE SOLUCIONES</span>
-        <a href="#soluciones" class="nav-link solution-link" data-target="modulo-1">• Módulo 1: Activos Críticos & Mina</a>
-        <a href="#soluciones" class="nav-link solution-link" data-target="modulo-2">• Módulo 2: Conciliación & Finanzas</a>
-        <a href="#soluciones" class="nav-link solution-link" data-target="modulo-3">• Módulo 3: Cadena de Suministros</a>
-        <a href="#soluciones" class="nav-link solution-link" data-target="modulo-4">• Módulo 4: Integración & APIs</a>
-        <hr class="mobile-divider">
-      </div>
-
-      <a href="#soluciones" class="nav-link">Soluciones</a>
-      <a href="#problematica" class="nav-link">Beneficios</a>
-      <a href="#metodologia" class="nav-link">Metodología</a>
-      <a href="#casos-de-exito" class="nav-link">Casos de Éxito</a>
-      <a href="#contacto" class="btn btn-secondary nav-btn">Contacto</a>
-    </nav>
-
-    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </div>
-</header>
+  </header>
 
   <!-- HERO SECTION -->
   <section class="hero">
@@ -142,7 +142,6 @@
 
         <div class="submodules-container">
           <div class="submodules-list">
-            <!-- SUBMÓDULO 1.1 ACTUALIZADO CON demo-modulo1-Mina.mp4 -->
             <div class="submodule-card active" data-video="assets/demo-modulo1-Mina.mp4" data-title="1.1 Tracking de Horómetros, Uso de Instrumentos & Tarifas" data-desc="Registro y cálculo automatizado de tarifas por hora o turno sin margen de error humano.">
               <span class="sub-num">1.1</span>
               <div class="sub-info">
@@ -174,8 +173,7 @@
           <div class="desktop-video-player desktop-only">
             <div class="player-wrapper">
               <h4 class="desktopVideoTitle">1.1 Tracking de Horómetros, Uso de Instrumentos & Tarifas</h4>
-              <video class="mainDesktopVideo" controls>
-                <!-- REPRODUCTOR PRINCIPAL DEL MÓDULO 1 ACTUALIZADO -->
+              <video class="mainDesktopVideo" controls preload="metadata">
                 <source class="desktopVideoSource" src="assets/demo-modulo1-Mina.mp4" type="video/mp4">
               </video>
               <p class="desktopVideoDesc">Registro y cálculo automatizado de tarifas por hora o turno sin margen de error humano.</p>
@@ -226,7 +224,7 @@
           <div class="desktop-video-player desktop-only">
             <div class="player-wrapper">
               <h4 class="desktopVideoTitle">2.1 Motor Bot de Conciliación Bancaria Automática</h4>
-              <video class="mainDesktopVideo" controls>
+              <video class="mainDesktopVideo" controls preload="metadata">
                 <source class="desktopVideoSource" src="assets/demo-cobranzas.mp4" type="video/mp4">
               </video>
               <p class="desktopVideoDesc">Cruce inteligente entre extractos bancarios y registros contables/ERP en segundos.</p>
@@ -277,7 +275,7 @@
           <div class="desktop-video-player desktop-only">
             <div class="player-wrapper">
               <h4 class="desktopVideoTitle">3.1 Control & Rendición Automática de Viáticos</h4>
-              <video class="mainDesktopVideo" controls>
+              <video class="mainDesktopVideo" controls preload="metadata">
                 <source class="desktopVideoSource" src="assets/demo-logistica.mp4" type="video/mp4">
               </video>
               <p class="desktopVideoDesc">Lectura con IA de tickets/facturas de viáticos con validación tributaria inmediata.</p>
@@ -287,51 +285,51 @@
         </div>
       </div>
 
-      <!-- MÓDULO 4 -->
+      <!-- MÓDULO 4 (PENDIENTE DE VIDEO / EN DEFINICIÓN) -->
       <div class="module-content-panel" id="mod-4">
         <div class="module-intro">
           <h3>Módulo 4: Integración de Sistemas, APIs & Arquitectura de Software</h3>
           <p><strong>❓ El Problema:</strong> ¿Tu operación trabaja con sistemas aislados (ERP, CRM, Excels) obligando a tu equipo a digitar la misma información en múltiples plataformas?</p>
-          <p><strong>💡 Nuestra Solución Adaptable:</strong> Construimos conectores a medida, webhooks y microservicios que enlazan tus bases de datos y sistemas (como Odoo o sistemas legacy) para sincronizar información en tiempo real sin intervención humana.</p>
+          <p><strong>💡 Nuestra Solución Adaptable:</strong> Construimos conectores a medida, webhooks y microservicios que enlazan tus bases de datos y sistemas para sincronizar información en tiempo real sin intervención humana.</p>
         </div>
 
         <div class="submodules-container">
           <div class="submodules-list">
-            <div class="submodule-card active" data-video="assets/demo-apis.mp4" data-title="4.1 Conectores ERP & Sincronización Multiorigen" data-desc="Integración fluida entre ERPs legacy (Odoo, SAP, etc.) y plataformas web.">
+            <div class="submodule-card active" data-video="" data-title="4.1 Conectores ERP & Sincronización Multiorigen" data-desc="Integración fluida entre bases de datos, hojas de cálculo y plataformas web (Demo en preparación).">
               <span class="sub-num">4.1</span>
               <div class="sub-info">
                 <h4>Conectores ERP & Sincronización</h4>
                 <p>Integración de bases de datos y sistemas dispersos.</p>
               </div>
-              <button class="btn-play-mobile mobile-only" onclick="openVideoModal('assets/demo-apis.mp4', '4.1 Conectores ERP')">▶ Ver Demo</button>
             </div>
 
-            <div class="submodule-card" data-video="assets/demo-bots.mp4" data-title="4.2 Bots Operativos en Telegram / WhatsApp" data-desc="Asistentes automatizados para consulta de stock, aprobación de compras e ingesta de datos.">
+            <div class="submodule-card" data-video="" data-title="4.2 Bots Operativos en Telegram / WhatsApp" data-desc="Asistentes automatizados para consulta de estado, alertas e ingesta de datos (Demo en preparación).">
               <span class="sub-num">4.2</span>
               <div class="sub-info">
                 <h4>Bots Operativos (Telegram/WhatsApp)</h4>
                 <p>Notificaciones e ingesta vía mensajería.</p>
               </div>
-              <button class="btn-play-mobile mobile-only" onclick="openVideoModal('assets/demo-bots.mp4', '4.2 Bots Operativos')">▶ Ver Demo</button>
             </div>
 
-            <div class="submodule-card" data-video="assets/demo-webhooks.mp4" data-title="4.3 Arquitectura Web & Automatización de Flujos" data-desc="Diseño de tuberías de datos (Data Pipelines) y microservicios escalables.">
+            <div class="submodule-card" data-video="" data-title="4.3 Arquitectura Web & Automatización de Flujos" data-desc="Diseño de tuberías de datos (Data Pipelines) y flujos automatizados a medida (Demo en preparación).">
               <span class="sub-num">4.3</span>
               <div class="sub-info">
                 <h4>Arquitectura Web & Flujos Custom</h4>
                 <p>Microservicios y procesamiento de datos.</p>
               </div>
-              <button class="btn-play-mobile mobile-only" onclick="openVideoModal('assets/demo-webhooks.mp4', '4.3 Arquitectura Web')">▶ Ver Demo</button>
             </div>
           </div>
 
           <div class="desktop-video-player desktop-only">
             <div class="player-wrapper">
               <h4 class="desktopVideoTitle">4.1 Conectores ERP & Sincronización Multiorigen</h4>
-              <video class="mainDesktopVideo" controls>
-                <source class="desktopVideoSource" src="assets/demo-apis.mp4" type="video/mp4">
+              <video class="mainDesktopVideo" controls preload="metadata" style="display: none;">
+                <source class="desktopVideoSource" src="" type="video/mp4">
               </video>
-              <p class="desktopVideoDesc">Integración fluida entre ERPs legacy (Odoo, SAP, etc.) y plataformas web.</p>
+              <div class="video-placeholder-box" style="padding: 28px; border-radius: 8px; border: 1px dashed rgba(255,255,255,0.25); text-align: center; margin-bottom: 12px;">
+                <p style="margin: 0; opacity: 0.85;">🎬 Demo en preparación — Arquitectura de integración y automatización en actualización.</p>
+              </div>
+              <p class="desktopVideoDesc">Integración fluida entre bases de datos, hojas de cálculo y plataformas web (Demo en preparación).</p>
               <a href="#contacto" class="btn btn-primary btn-sm">Solicitar Diagnóstico de este Submódulo</a>
             </div>
           </div>
@@ -347,7 +345,7 @@
       <button class="modal-close-btn" id="closeModalBtn">&times;</button>
       <h4 id="modalVideoTitle">Título de la Demo</h4>
       <div class="modal-video-wrapper">
-        <video id="modalVideoPlayer" controls>
+        <video id="modalVideoPlayer" controls preload="metadata">
           <source id="modalVideoSource" src="" type="video/mp4">
           Tu navegador no soporta video.
         </video>
@@ -399,7 +397,7 @@
 
       <div class="case-card">
         <div class="case-video">
-          <video controls poster="assets/thumbnail-cobranzas.png" style="width:100%; border-radius: 8px;">
+          <video controls preload="metadata" poster="assets/thumbnail-cobranzas.png" style="width:100%; border-radius: 8px;">
             <source src="assets/demo-cobranzas.mp4" type="video/mp4">
             Tu navegador no soporta reproducción de video.
           </video>

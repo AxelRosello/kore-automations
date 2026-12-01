@@ -48,6 +48,9 @@ document.addEventListener('DOMContentLoaded', () => {
         panel.classList.add('active');
       } else {
         panel.classList.remove('active');
+        // Pausar video si se cambia de pestaña de módulo
+        const panelVideo = panel.querySelector('.mainDesktopVideo');
+        if (panelVideo) panelVideo.pause();
       }
     });
   }
@@ -84,21 +87,34 @@ document.addEventListener('DOMContentLoaded', () => {
     const videoSource = panel.querySelector('.desktopVideoSource');
     const videoTitle = panel.querySelector('.desktopVideoTitle');
     const videoDesc = panel.querySelector('.desktopVideoDesc');
+    const placeholderBox = panel.querySelector('.video-placeholder-box');
 
     submoduleCards.forEach(card => {
       card.addEventListener('click', () => {
         submoduleCards.forEach(c => c.classList.remove('active'));
         card.classList.add('active');
 
-        const newVideo = card.getAttribute('data-video');
-        const newTitle = card.getAttribute('data-title');
-        const newDesc = card.getAttribute('data-desc');
+        const newVideo = (card.getAttribute('data-video') || '').trim();
+        const newTitle = card.getAttribute('data-title') || '';
+        const newDesc = card.getAttribute('data-desc') || '';
 
-        if (mainVideo && videoSource) {
-          videoSource.src = newVideo;
-          if (videoTitle) videoTitle.textContent = newTitle;
-          if (videoDesc) videoDesc.textContent = newDesc;
-          mainVideo.load();
+        if (videoTitle) videoTitle.textContent = newTitle;
+        if (videoDesc) videoDesc.textContent = newDesc;
+
+        if (mainVideo) {
+          if (newVideo) {
+            mainVideo.style.display = 'block';
+            if (placeholderBox) placeholderBox.style.display = 'none';
+            if (videoSource) videoSource.src = newVideo;
+            mainVideo.src = newVideo;
+            mainVideo.load();
+          } else {
+            mainVideo.pause();
+            mainVideo.removeAttribute('src');
+            if (videoSource) videoSource.removeAttribute('src');
+            mainVideo.style.display = 'none';
+            if (placeholderBox) placeholderBox.style.display = 'block';
+          }
         }
       });
     });
@@ -107,13 +123,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Funciones para el Modal de Video en Celular
 function openVideoModal(videoSrc, title) {
+  if (!videoSrc) return;
   const modal = document.getElementById('videoModal');
   const modalPlayer = document.getElementById('modalVideoPlayer');
   const modalSource = document.getElementById('modalVideoSource');
   const modalTitle = document.getElementById('modalVideoTitle');
 
   if (modal && modalPlayer) {
-    modalSource.src = videoSrc;
+    if (modalSource) modalSource.src = videoSrc;
+    modalPlayer.src = videoSrc;
     if (modalTitle) modalTitle.textContent = title;
     modalPlayer.load();
     modal.style.display = 'flex';
@@ -125,7 +143,10 @@ function closeVideoModal() {
   const modalPlayer = document.getElementById('modalVideoPlayer');
   if (modal) {
     modal.style.display = 'none';
-    if (modalPlayer) modalPlayer.pause();
+    if (modalPlayer) {
+      modalPlayer.pause();
+      modalPlayer.currentTime = 0;
+    }
   }
 }
 
