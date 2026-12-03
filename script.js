@@ -127,7 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         const formData = new FormData(contactForm);
-        const response = await fetch('https://formsubmit.co/ajax/contacto.koreautomations@gmail.com', {
+        formData.delete('_template');
+        formData.delete('_honey');
+
+        const response = await fetch('https://formspree.io/f/xjyrbgdd', {
           method: 'POST',
           headers: {
             'Accept': 'application/json'
