@@ -1,153 +1,201 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.getElementById('hamburger');
   const navMenu = document.getElementById('nav-menu');
-  const modulosBtn = document.getElementById('modulosDropdownBtn');
-  const hamburgerBtn = document.getElementById('hamburger');
+  const navLinks = document.querySelectorAll('.nav-link');
 
-  // Función para alternar el menú
-  function toggleMenu(e) {
-    if (e) e.stopPropagation();
-    if (navMenu) {
+  if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
       navMenu.classList.toggle('active');
-    }
-    if (hamburgerBtn) {
-      hamburgerBtn.classList.toggle('active');
-    }
+      hamburger.classList.toggle('active');
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+      });
+    });
   }
 
-  // Escuchar clics en ambos botones
-  if (modulosBtn) modulosBtn.addEventListener('click', toggleMenu);
-  if (hamburgerBtn) hamburgerBtn.addEventListener('click', toggleMenu);
+  const modulosDropdownBtn = document.getElementById('modulosDropdownBtn');
+  const modulosDropdownContent = document.getElementById('modulosDropdownContent');
 
-  // Cerrar el menú al hacer clic fuera de él
-  document.addEventListener('click', (e) => {
-    if (navMenu && navMenu.classList.contains('active')) {
-      if (!navMenu.contains(e.target) && (!modulosBtn || !modulosBtn.contains(e.target)) && (!hamburgerBtn || !hamburgerBtn.contains(e.target))) {
-        navMenu.classList.remove('active');
-        if (hamburgerBtn) hamburgerBtn.classList.remove('active');
+  if (modulosDropdownBtn && modulosDropdownContent) {
+    modulosDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      modulosDropdownContent.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!modulosDropdownBtn.contains(e.target) && !modulosDropdownContent.contains(e.target)) {
+        modulosDropdownContent.classList.remove('show');
       }
-    }
-  });
+    });
+  }
 
-  // Navegación y cambio de módulos
-  const mainTabs = document.querySelectorAll('.main-tab-btn');
+  const mainTabBtns = document.querySelectorAll('.main-tab-btn');
   const modulePanels = document.querySelectorAll('.module-content-panel');
 
-  function activarModulo(modId) {
-    const cleanId = modId.replace('modulo-', 'mod-');
+  function activateModule(moduleId) {
+    const normalizedId = moduleId.replace('modulo-', 'mod-');
 
-    mainTabs.forEach(t => {
-      if (t.getAttribute('data-module') === cleanId) {
-        t.classList.add('active');
-      } else {
-        t.classList.remove('active');
+    mainTabBtns.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.module === normalizedId);
+    });
+
+    modulePanels.forEach((panel) => {
+      const isTarget = panel.id === normalizedId;
+      panel.classList.toggle('active', isTarget);
+
+      if (!isTarget) {
+        const panelVideos = panel.querySelectorAll('video');
+        panelVideos.forEach((v) => v.pause());
       }
     });
 
-    modulePanels.forEach(panel => {
-      if (panel.id === cleanId) {
-        panel.classList.add('active');
-      } else {
-        panel.classList.remove('active');
-        // Pausar video si se cambia de pestaña de módulo
-        const panelVideo = panel.querySelector('.mainDesktopVideo');
-        if (panelVideo) panelVideo.pause();
-      }
-    });
+    if (modulosDropdownContent) {
+      modulosDropdownContent.classList.remove('show');
+    }
   }
 
-  // Clics en enlaces del menú (Móviles y PC)
-  const navLinks = document.querySelectorAll('#nav-menu a, .dropdown-item');
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      const targetMod = link.getAttribute('data-target');
-      if (targetMod) {
-        activarModulo(targetMod);
-      }
-      if (navMenu) {
-        navMenu.classList.remove('active');
-      }
-      if (hamburgerBtn) {
-        hamburgerBtn.classList.remove('active');
+  mainTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activateModule(btn.dataset.module);
+    });
+  });
+
+  const solutionLinks = document.querySelectorAll('.solution-link');
+  solutionLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const target = link.dataset.target;
+      const solucionesSection = document.getElementById('soluciones');
+      if (target && solucionesSection) {
+        e.preventDefault();
+        activateModule(target);
+        solucionesSection.scrollIntoView({ behavior: 'smooth' });
       }
     });
   });
 
-  // Clics en las pestañas principales del cuerpo de la página
-  mainTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const targetModule = tab.getAttribute('data-module');
-      activarModulo(targetModule);
-    });
-  });
+  modulePanels.forEach((panel) => {
+    const cards = panel.querySelectorAll('.submodule-card');
+    if (!cards.length) return;
 
-  // Reproductor de video en versión Escritorio (PC)
-  modulePanels.forEach(panel => {
-    const submoduleCards = panel.querySelectorAll('.submodule-card');
-    const mainVideo = panel.querySelector('.mainDesktopVideo');
-    const videoSource = panel.querySelector('.desktopVideoSource');
-    const videoTitle = panel.querySelector('.desktopVideoTitle');
-    const videoDesc = panel.querySelector('.desktopVideoDesc');
-    const placeholderBox = panel.querySelector('.video-placeholder-box');
+    const videoEl = panel.querySelector('.mainDesktopVideo');
+    const sourceEl = panel.querySelector('.desktopVideoSource');
+    const titleEl = panel.querySelector('.desktopVideoTitle');
+    const descEl = panel.querySelector('.desktopVideoDesc');
 
-    submoduleCards.forEach(card => {
-      card.addEventListener('click', () => {
-        submoduleCards.forEach(c => c.classList.remove('active'));
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.btn-play-mobile')) return;
+
+        cards.forEach((c) => c.classList.remove('active'));
         card.classList.add('active');
 
-        const newVideo = (card.getAttribute('data-video') || '').trim();
-        const newTitle = card.getAttribute('data-title') || '';
-        const newDesc = card.getAttribute('data-desc') || '';
+        const videoSrc = card.dataset.video;
+        const videoTitle = card.dataset.title;
+        const videoDesc = card.dataset.desc;
 
-        if (videoTitle) videoTitle.textContent = newTitle;
-        if (videoDesc) videoDesc.textContent = newDesc;
+        if (titleEl && videoTitle) titleEl.textContent = videoTitle;
+        if (descEl && videoDesc) descEl.textContent = videoDesc;
 
-        if (mainVideo) {
-          if (newVideo) {
-            mainVideo.style.display = 'block';
-            if (placeholderBox) placeholderBox.style.display = 'none';
-            if (videoSource) videoSource.src = newVideo;
-            mainVideo.src = newVideo;
-            mainVideo.load();
-          } else {
-            mainVideo.pause();
-            mainVideo.removeAttribute('src');
-            if (videoSource) videoSource.removeAttribute('src');
-            mainVideo.style.display = 'none';
-            if (placeholderBox) placeholderBox.style.display = 'block';
-          }
+        if (videoEl && sourceEl && videoSrc) {
+          sourceEl.src = videoSrc;
+          videoEl.load();
         }
       });
     });
   });
+
+  const contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submitContactBtn');
+      const statusMsg = document.getElementById('formStatusMsg');
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Solicitar Diagnóstico Técnico';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando solicitud...';
+      }
+      if (statusMsg) {
+        statusMsg.style.display = 'none';
+      }
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://formsubmit.co/ajax/contacto.koreautomations@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: formData
+        });
+
+        if (response.ok) {
+          contactForm.reset();
+          if (statusMsg) {
+            statusMsg.style.display = 'block';
+            statusMsg.style.color = '#22c55e';
+            statusMsg.textContent = '✅ Solicitud enviada correctamente. Nos pondremos en contacto contigo pronto.';
+          }
+        } else {
+          throw new Error('Error en el envío');
+        }
+      } catch (error) {
+        if (statusMsg) {
+          statusMsg.style.display = 'block';
+          statusMsg.style.color = '#ef4444';
+          statusMsg.textContent = '⚠️ No se pudo enviar el mensaje. Intenta nuevamente en unos segundos.';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    });
+  }
 });
 
-// Funciones para el Modal de Video en Celular
 function openVideoModal(videoSrc, title) {
-  if (!videoSrc) return;
   const modal = document.getElementById('videoModal');
-  const modalPlayer = document.getElementById('modalVideoPlayer');
+  const modalVideo = document.getElementById('modalVideoPlayer');
   const modalSource = document.getElementById('modalVideoSource');
   const modalTitle = document.getElementById('modalVideoTitle');
 
-  if (modal && modalPlayer) {
-    if (modalSource) modalSource.src = videoSrc;
-    modalPlayer.src = videoSrc;
-    if (modalTitle) modalTitle.textContent = title;
-    modalPlayer.load();
-    modal.style.display = 'flex';
-  }
+  if (!modal || !modalVideo || !modalSource) return;
+
+  if (modalTitle && title) modalTitle.textContent = title;
+  modalSource.src = videoSrc;
+  modalVideo.load();
+  modal.classList.add('active');
 }
 
 function closeVideoModal() {
   const modal = document.getElementById('videoModal');
-  const modalPlayer = document.getElementById('modalVideoPlayer');
-  if (modal) {
-    modal.style.display = 'none';
-    if (modalPlayer) {
-      modalPlayer.pause();
-      modalPlayer.currentTime = 0;
-    }
-  }
+  const modalVideo = document.getElementById('modalVideoPlayer');
+
+  if (modalVideo) modalVideo.pause();
+  if (modal) modal.classList.remove('active');
 }
 
-document.getElementById('closeModalBtn')?.addEventListener('click', closeVideoModal);
+document.addEventListener('DOMContentLoaded', () => {
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const videoModal = document.getElementById('videoModal');
+
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener('click', closeVideoModal);
+  }
+
+  if (videoModal) {
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) {
+        closeVideoModal();
+      }
+    });
+  }
+});

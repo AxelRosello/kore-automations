@@ -425,27 +425,32 @@
 
       <div class="contact-form-wrapper">
         <form class="contact-form" id="contactForm">
+          <input type="hidden" name="_subject" value="Nuevo Diagnóstico Técnico - Kore Automations">
+          <input type="hidden" name="_template" value="table">
+          <input type="text" name="_honey" style="display:none">
+
           <div class="form-group">
             <label for="name">Nombre Completo</label>
-            <input type="text" id="name" required placeholder="Ej. Juan Pérez">
+            <input type="text" id="name" name="Nombre" required placeholder="Ej. Juan Pérez">
           </div>
 
           <div class="form-group">
             <label for="email">Correo Corporativo</label>
-            <input type="email" id="email" required placeholder="nombre@empresa.com">
+            <input type="email" id="email" name="Email" required placeholder="nombre@empresa.com">
           </div>
 
           <div class="form-group">
             <label for="company">Empresa / Cargo</label>
-            <input type="text" id="company" required placeholder="Ej. Gerente de Operaciones">
+            <input type="text" id="company" name="Empresa_Cargo" required placeholder="Ej. Gerente de Operaciones">
           </div>
 
           <div class="form-group">
             <label for="message">Proceso a Automatizar</label>
-            <textarea id="message" rows="4" required placeholder="Describe brevemente el proceso manual, archivos Excel o flujo que deseas mejorar..."></textarea>
+            <textarea id="message" name="Proceso" rows="4" required placeholder="Describe brevemente el proceso manual, archivos Excel o flujo que deseas mejorar..."></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">Solicitar Diagnóstico Técnico</button>
+          <button type="submit" class="btn btn-primary btn-full" id="submitContactBtn">Solicitar Diagnóstico Técnico</button>
+          <p id="formStatusMsg" style="margin-top: 12px; font-size: 0.92rem; text-align: center; display: none;"></p>
         </form>
       </div>
     </div>
