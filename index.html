@@ -9,6 +9,8 @@
 <!-- CAMBIAR esta URL por tu dominio cuando lo compres -->
 <link rel="canonical" href="https://axelrosello.github.io/kore-automations/">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="Kore Automations | Automatiza tus procesos operativos y financieros">
@@ -20,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://axelrosello.github.io/kore-automations/og-image.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Kore Automations","url":"https://axelrosello.github.io/kore-automations/","logo":"https://axelrosello.github.io/kore-automations/LOGO.jpg","email":"contacto.koreautomations@gmail.com","areaServed":"PE","description":"Automatización de procesos y software a medida para minería, finanzas y logística."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto tarda un proyecto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende del alcance y de las necesidades de tu operación. Tras el diagnóstico te entregamos un plazo claro y un plan de trabajo."}}, {"@type": "Question", "name": "¿Cómo se protege mi información?", "acceptedAnswer": {"@type": "Answer", "text": "Firmamos un acuerdo de confidencialidad (NDA) antes de revisar tus archivos. Las herramientas se ejecutan en tus propios equipos, por lo que tu información permanece en tu entorno."}}, {"@type": "Question", "name": "¿Qué necesito para usarlo? ¿Funciona con mi ERP?", "acceptedAnswer": {"@type": "Answer", "text": "Te acompañamos con la instalación en tus equipos. Si trabajas con un ERP como Odoo o SAP, desarrollamos una solución específica para esa tarea, sin que tengas que cambiar de sistema."}}, {"@type": "Question", "name": "¿Qué soporte recibo después de la entrega?", "acceptedAnswer": {"@type": "Answer", "text": "Damos seguimiento a la herramienta. Incluye un período de garantía para corregir fallas y, si lo deseas, un plan mensual para ajustes y seguimiento."}}, {"@type": "Question", "name": "¿Cómo se cobra?", "acceptedAnswer": {"@type": "Answer", "text": "Cada proyecto se cotiza con un precio cerrado según su alcance. Puedes sumar un plan mensual opcional de soporte y mejoras."}}, {"@type": "Question", "name": "¿Quién es dueño de la herramienta que me entregan?", "acceptedAnswer": {"@type": "Answer", "text": "Tu información es siempre tuya: tus archivos, tus datos y los reportes que genera la herramienta. Por la herramienta recibes una licencia de uso permanente para tu empresa. Si necesitas la propiedad total, incluido el código, lo evaluamos en la propuesta del proyecto."}}, {"@type": "Question", "name": "¿Qué pasa si cambia el formato de mis archivos o mis reglas?", "acceptedAnswer": {"@type": "Answer", "text": "Si la herramienta presenta una falla, la corregimos sin costo durante el período de garantía. Si cambian tus columnas, tu banco o tus criterios de negocio, adaptamos la herramienta: los ajustes menores pueden estar incluidos en un plan mensual de soporte y los cambios mayores se cotizan aparte."}}, {"@type": "Question", "name": "¿Cuánto cuesta el diagnóstico?", "acceptedAnswer": {"@type": "Answer", "text": "El diagnóstico inicial no tiene costo. En una llamada de 30 a 45 minutos revisamos tu proceso y luego te enviamos una propuesta con alcance, plazo y precio. Si tu caso requiere una prueba con tus datos reales, la proponemos como un piloto con un precio reducido que se descuenta si decides continuar."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -140,6 +143,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog h2{font-size:1.4rem;margin-bot
 @media(max-width:900px){.g3{grid-template-columns:1fr}}
 .int{display:flex;flex-wrap:wrap;gap:10px}.chip{border:1px solid var(--line);border-radius:99px;padding:8px 18px;background:var(--card);font-size:.93rem}.chip.m{border-style:dashed;color:var(--mut)}
 .dur{display:inline-block;margin-top:10px;color:var(--sec);font-weight:600;font-size:.9rem}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -259,6 +263,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog h2{font-size:1.4rem;margin-bot
   <p class="lead">Agenda un diagnóstico inicial sin costo y evaluamos tu caso. Atendemos desde Lima, Perú.</p>
   <div class="nda"><svg class="i" style="flex:none"><use href="#e"/></svg><div><b>Acuerdo de confidencialidad (NDA)</b><p>Protegemos la información de tu empresa desde la primera conversación.</p></div></div>
   <p>Escríbenos: <a href="mailto:contacto.koreautomations@gmail.com">contacto.koreautomations@gmail.com</a></p>
+  <p style="margin-top:20px"><a id="ag" class="btn ghost" href="#" target="_blank" rel="noopener" hidden>Agendar una reunión de 20 minutos</a></p>
  </div>
  <form id="f" action="https://formspree.io/f/xjyrbgdd" method="POST">
   <label>Nombre completo<input name="nombre" autocomplete="name" required></label>
@@ -279,7 +284,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}dialog h2{font-size:1.4rem;margin-bot
   <div><img src="LOGO.jpg" alt="Kore Automations" width="145" height="52"><p>Automatización de procesos y software a medida para empresas de minería, finanzas y logística.</p></div>
   <div><h3>Contacto</h3><ul><li class="fm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg><a href="mailto:contacto.koreautomations@gmail.com">contacto.koreautomations@gmail.com</a></li><li>Lima, Perú · Atención a empresas en todo el país</li></ul></div>
   <div><h3>Soluciones</h3><ul><li><a href="#soluciones" data-go="0:0">Activos críticos y minería</a></li><li><a href="#soluciones" data-go="1:0">Conciliación y finanzas</a></li><li><a href="#soluciones" data-go="2:0">Cadena de suministros</a></li><li><a href="#soluciones" data-go="3:0">Soluciones a medida</a></li></ul></div>
-  <div><h3>Enlaces</h3><ul><li><a href="#inicio">Inicio</a></li><li><a href="#casos">Casos de uso</a></li><li><a href="#metodologia">Metodología</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+  <div><h3>Enlaces</h3><ul><li><a href="#inicio">Inicio</a></li><li><a href="#casos">Casos de uso</a></li><li><a href="#metodologia">Metodología</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li><li id="li" hidden><a href="#" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
  </div>
  <div class="fb"><span>© <span id="y">2026</span> Kore Automations. Todos los derechos reservados.</span><button id="pv2" style="background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;text-decoration:underline">Política de privacidad</button></div>
 </div></footer>
@@ -344,6 +349,11 @@ function ga(){if(!GA)return;const s=document.createElement("script");s.async=1;s
 if(GA){if(c=="1")ga();else if(!c)ck.style.display="flex"}
 $("#ok").onclick=()=>{try{localStorage.setItem("ck","1")}catch{}ck.style.display="none";ga()};
 $("#no").onclick=()=>{try{localStorage.setItem("ck","0")}catch{}ck.style.display="none"};
+/* CONFIGURACIÓN OPCIONAL: pega aquí tus enlaces. Si están vacíos, el botón y el enlace no aparecen. */
+const AGENDA="";   /* enlace de Calendly o Google Calendar (citas) */
+const LINKEDIN=""; /* enlace de tu página de empresa en LinkedIn */
+if(AGENDA){const a=$("#ag");a.href=AGENDA;a.hidden=false}
+if(LINKEDIN){const l=$("#li");l.querySelector("a").href=LINKEDIN;l.hidden=false;try{const t=document.querySelector('script[type="application/ld+json"]');const d=JSON.parse(t.textContent);d.sameAs=[LINKEDIN];t.textContent=JSON.stringify(d)}catch{}}
 </script>
 </body>
 </html>
