@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kore Automations | Automatización de procesos y software a medida en Perú</title>
+<meta name="description" content="Automatización de procesos, conciliación bancaria y software a medida para minería, finanzas y logística en Perú. Reduce horas manuales y errores. Con NDA.">
+<meta name="theme-color" content="#0a1322">
+<!-- CAMBIAR esta URL por tu dominio cuando lo compres -->
+<link rel="canonical" href="https://axelrosello.github.io/kore-automations/">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Kore Automations | Automatiza tus procesos operativos y financieros">
+<meta property="og:description" content="Software a medida que automatiza conciliaciones, cobranzas, viáticos y control de activos, sin cambiar cómo trabajas.">
+<meta property="og:image" content="https://axelrosello.github.io/kore-automations/LOGO.jpg">
+<meta property="og:url" content="https://axelrosello.github.io/kore-automations/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Kore Automations","url":"https://axelrosello.github.io/kore-automations/","logo":"https://axelrosello.github.io/kore-automations/LOGO.jpg","email":"contacto.koreautomations@gmail.com","areaServed":"PE","description":"Automatización de procesos y software a medida para minería, finanzas y logística."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a1322;--bg2:#0f1b30;--card:#132340;--line:#22365a;--txt:#e8eefb;--mut:#a3b4d1;--pri:#2f6fe4;--acc:#7fb0ff;--sec:#22c3a6;--r:12px;--sp:clamp(56px,8vw,104px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 1rem/1.65 Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5vw,3.4rem)}h2{font-size:clamp(1.6rem,3.2vw,2.3rem)}h3{font-size:1.1rem}
+a{color:var(--acc)}img,video{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--sec);outline-offset:2px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding-block:var(--sp)}
+.alt{background:var(--bg2)}
+.lead{color:var(--mut);max-width:62ch;margin-top:12px}
+.head{margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;border:1px solid transparent;background:var(--pri);color:#fff;font:600 .95rem Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#2560cc}.btn.ghost{background:transparent;border-color:var(--line);color:var(--txt)}.btn.ghost:hover{border-color:var(--acc)}
+svg.i{width:26px;height:26px;fill:none;stroke:var(--sec);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none;font:700 1.05rem Outfit,sans-serif}
+.brand img{height:46px;width:auto}
+nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+nav a:not(.btn){color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.93rem}
+nav a:not(.btn):hover{color:var(--txt)}
+#mb{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--txt);border-radius:8px;width:44px;height:44px;font-size:1.3rem}
+.hero{padding-block:clamp(48px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.tag{display:inline-block;border:1px solid var(--sec);color:var(--sec);border-radius:99px;padding:4px 14px;font-size:.85rem;margin-bottom:20px}
+.hero p.lead{font-size:1.1rem}.for{margin-top:16px;font-size:.95rem;color:var(--mut)}.for b{color:var(--txt)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.vis{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.vis h3{margin-bottom:20px}.row{margin-bottom:18px}.row span{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mut);margin-bottom:6px}
+.row i{display:block;height:12px;border-radius:6px;background:#3a4a69}.row.k i{width:2%;min-width:10px;background:var(--sec)}
+.vis small{color:var(--mut);display:block;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stats div{padding:26px 22px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:700 1.9rem Outfit,sans-serif;color:var(--txt)}.stats span{color:var(--mut);font-size:.9rem}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.card svg{margin-bottom:14px}.card p{color:var(--mut);font-size:.94rem;margin-top:8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;border-bottom:1px solid var(--line);margin-bottom:28px;-webkit-overflow-scrolling:touch}
+.tabs button{flex:0 0 auto;scroll-snap-align:start;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);padding:14px 12px;font:600 .9rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--txt);border-color:var(--pri);background:rgba(47,111,228,.12)}
+.mod h3{font-size:1.4rem}.mod .ps{margin:12px 0 26px;max-width:80ch;color:var(--mut)}.mod .ps b{color:var(--txt)}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
+.subs{display:grid;gap:10px}
+.sub{display:flex;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;color:var(--txt);cursor:pointer;font:inherit}
+.sub[aria-pressed=true]{border-color:var(--pri);background:#16294d;box-shadow:inset 3px 0 0 var(--pri)}
+.sub em{font:600 .85rem Inter;font-style:normal;background:#1b3463;color:var(--acc);border-radius:6px;padding:4px 8px;height:fit-content}
+.sub strong{display:block;font-weight:600}.sub span{color:var(--mut);font-size:.9rem}
+.det{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:sticky;top:84px}
+.det h4{font:600 1.05rem Outfit;margin-bottom:14px}
+.det video{width:100%;aspect-ratio:16/9;background:#050a14;border-radius:8px}
+.nov{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:20px;border:1px dashed var(--line);border-radius:8px;color:var(--mut);font-size:.92rem}
+.det p{color:var(--mut);margin:14px 0 18px}
+.cases{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:20px}
+.case.big{border-color:var(--sec)}.case .res{color:var(--sec);font:700 1.3rem Outfit;margin:10px 0}
+.case a.go{display:inline-block;margin-top:12px;font-weight:600}
+.note{margin-top:22px;font-size:.9rem;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--pri);padding-top:16px}
+.steps li:before{content:counter(s);font:700 1.4rem Outfit;color:var(--acc);display:block;margin-bottom:6px}
+.steps p{color:var(--mut);font-size:.94rem;margin-top:6px}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.who{text-align:center}.av{width:112px;height:112px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--card);border:2px solid var(--pri);font:700 2rem Outfit}
+.who p{color:var(--mut);font-size:.92rem}.about h3{margin:18px 0 6px}.about ul{padding-left:20px;color:var(--mut)}
+details{border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-bottom:12px}
+summary{cursor:pointer;padding:18px 22px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--acc);font-size:1.3rem;line-height:1}details[open] summary::after{content:"–"}
+details p{padding:0 22px 20px;color:var(--mut)}
+.contact{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px}
+.nda{display:flex;gap:14px;border:1px solid var(--sec);border-radius:var(--r);padding:18px;margin:24px 0;background:rgba(34,195,166,.07)}
+.nda p{color:var(--mut);font-size:.92rem}
+form{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+label{display:grid;gap:6px;font-size:.92rem;font-weight:500}
+input,textarea{font:inherit;color:var(--txt);background:#0a1322;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:46px}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--mut)}.chk input{min-height:0;margin-top:5px;width:18px;height:18px}
+.hp{position:absolute;left:-9999px}#st{min-height:1.4em;font-size:.93rem}
+footer{background:#0f172a;border-top:1px solid var(--line);padding:64px 0 24px;color:var(--mut);font-size:.93rem}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+footer h3{color:var(--txt);font-size:1.1rem;margin-bottom:16px}
+footer ul{list-style:none;padding:0;display:grid;gap:10px}
+footer a{color:var(--mut);text-decoration:none}footer a:hover{color:var(--txt)}
+.fg img{height:52px;width:auto;margin-bottom:16px}
+.fm{display:flex;gap:10px;align-items:center}.fm svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--sec);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fb{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line);margin-top:44px;padding-top:20px;font-size:.88rem}
+@media(max-width:900px){.fg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fg{grid-template-columns:1fr}}
+footer button{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;text-decoration:underline}
+dialog{max-width:640px;width:calc(100% - 32px);background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.6)}dialog h2{font-size:1.4rem;margin-bottom:12px}dialog p{color:var(--mut);margin-bottom:10px;font-size:.93rem}
+#ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:none;gap:12px;flex-wrap:wrap;align-items:center;font-size:.9rem}
+#ck p{flex:1 1 240px;color:var(--mut)}
+@media(max-width:900px){
+ #mb{display:block}nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--bg);padding:12px 20px 20px;border-bottom:1px solid var(--line)}nav.open{display:flex}
+ .hero .wrap,.split,.about,.contact,.cases{grid-template-columns:1fr}.grid4,.steps{grid-template-columns:1fr 1fr}
+ .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .det{position:static}}
+@media(max-width:560px){.grid4,.steps{grid-template-columns:1fr}.btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.hero{position:relative;overflow:hidden}.hero .wrap{position:relative;z-index:1}
+.hbg{position:absolute;inset:0;background:url(hero-bg.jpg) 0 center/cover no-repeat}
+.vis{background:rgba(15,27,52,.88);backdrop-filter:blur(6px)}
+.artbox{background:radial-gradient(circle at 50% 40%,#16305a,#0c1730 75%);border-bottom:1px solid var(--line);padding:14px}
+.art{display:block;width:100%;height:auto;fill:none;stroke:#2ee6f0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(46,230,240,.6))}
+.card.pic{padding:0;overflow:hidden;transition:transform .2s,border-color .2s}.card.pic:hover{transform:translateY(-3px);border-color:var(--sec)}
+.card.pic .b{padding:20px 22px 24px}.card.pic .b p{margin-top:8px}
+.steps li{border-top:0;padding-top:0}.steps li .artbox{border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
+.steps li:before{margin-bottom:2px}
+@media(prefers-reduced-motion:reduce){.card.pic:hover{transform:none}}
+@media(max-width:900px){.hbg{background:linear-gradient(rgba(10,19,34,.78),rgba(10,19,34,.6)),url(hero-bg.jpg) 70% center/cover no-repeat}}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ic{display:grid;place-items:center;width:56px;height:56px;border-radius:12px;background:#16305a;margin-bottom:16px}.ic svg.i{width:30px;height:30px;margin:0}
+.g3 .card h3{font-size:1.15rem}.g3 .card p{font-size:.97rem}
+.ctab{margin-top:24px;text-align:center;border:1px solid var(--line);border-radius:16px;padding:36px 24px;background:var(--card)}.ctab h3{font-size:1.3rem}.ctab p{color:var(--mut);max-width:62ch;margin:10px auto 22px}
+@media(max-width:900px){.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="a" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5M13 16V7M18 16v-3"/></symbol>
+<symbol id="b" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="c" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="d" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="e" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="s1" viewBox="0 0 320 180"><circle cx="105" cy="95" r="55"/><path d="M60 95h8M142 95h8M105 40v8M66 56l6 6M144 56l-6 6M105 95l30-30"/><circle cx="105" cy="95" r="5" fill="#2ee6f0"/><rect x="195" y="42" width="85" height="106" rx="8"/><path d="M210 66h55M210 84h55M210 102h30"/><circle cx="256" cy="128" r="14"/><path d="M250 128l4 5 8-10"/></symbol>
+<symbol id="s2" viewBox="0 0 320 180"><rect x="30" y="35" width="95" height="110" rx="8"/><path d="M44 62h67M44 82h67M44 102h67M44 122h40"/><rect x="195" y="35" width="95" height="110" rx="8"/><path d="M209 62h67M209 82h67M209 102h67M209 122h40M125 90h15M180 90h15"/><circle cx="160" cy="90" r="20" fill="#0a1322"/><path d="M150 90l7 8 13-16"/></symbol>
+<symbol id="s3" viewBox="0 0 320 180"><rect x="40" y="70" width="100" height="55" rx="4"/><path d="M140 90h32l20 22v13h-52"/><circle cx="75" cy="132" r="12" fill="#0a1322"/><circle cx="165" cy="132" r="12" fill="#0a1322"/><path d="M30 163h260" stroke-dasharray="4 8"/><path d="M250 68c-16 0-24 12-24 24 0 18 24 40 24 40s24-22 24-40c0-12-8-24-24-24z"/><circle cx="250" cy="92" r="8"/></symbol>
+<symbol id="s4" viewBox="0 0 320 180"><rect x="45" y="32" width="170" height="116" rx="10"/><path d="M45 56h170M100 85l-20 22 20 22M160 85l20 22-20 22M140 80l-20 54"/><circle cx="62" cy="44" r="3" fill="#2ee6f0"/><circle cx="255" cy="120" r="20" fill="#0a1322"/><circle cx="255" cy="120" r="7"/><path d="M255 90v8M255 142v8M225 120h8M277 120h8M234 99l6 6M270 135l6 6M276 99l-6 6M240 135l-6 6"/></symbol>
+<symbol id="s5" viewBox="0 0 320 180"><circle cx="130" cy="85" r="42"/><path d="M162 117l40 40M105 100l15-18 15 10 18-26"/><rect x="215" y="40" width="70" height="26" rx="5"/><rect x="215" y="90" width="70" height="26" rx="5"/><path d="M250 66v24"/></symbol>
+<symbol id="s6" viewBox="0 0 320 180"><rect x="125" y="14" width="70" height="28" rx="6"/><path d="M160 42v14M160 56l40 30-40 30-40-30zM120 86H70v36M200 86h50v36"/><rect x="40" y="122" width="60" height="28" rx="6"/><rect x="220" y="122" width="60" height="28" rx="6"/></symbol>
+<symbol id="s7" viewBox="0 0 320 180"><rect x="50" y="25" width="200" height="120" rx="10"/><path d="M50 49h200M72 75h60M72 93h90M72 111h45"/><circle cx="245" cy="135" r="24" fill="#0a1322"/><path d="M234 135l8 9 14-17"/></symbol>
+<symbol id="s8" viewBox="0 0 320 180"><path d="M160 18l55 20v42c0 34-24 54-55 66-31-12-55-32-55-66V38z"/><path d="M138 85l16 17 30-34"/></symbol>
+</defs></svg>
+
+<header><div class="wrap bar">
+ <a class="brand" href="#inicio"><img src="LOGO.jpg" alt="Kore Automations, automatización de procesos" width="129" height="46"></a>
+ <button id="mb" aria-label="Abrir menú" aria-expanded="false" aria-controls="nv">☰</button>
+ <nav id="nv" aria-label="Principal">
+  <a href="#soluciones">Soluciones</a><a href="#casos">Casos</a><a href="#metodologia">Metodología</a><a href="#nosotros">Nosotros</a><a href="#faq">Preguntas</a>
+  <a class="btn" href="#contacto">Solicitar diagnóstico</a>
+ </nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="hbg" aria-hidden="true"></div><div class="wrap">
+ <div>
+  <span class="tag">Evaluación bajo acuerdo de confidencialidad (NDA)</span>
+  <h1>Automatiza tus procesos operativos y financieros. Sin cambiar cómo trabajas.</h1>
+  <p class="lead">Creamos herramientas a la medida de tus archivos y reglas de negocio para que tu equipo deje de repetir tareas manuales y se enfoque en decidir.</p>
+  <p class="for"><b>Para quién:</b> gerencias de finanzas, operaciones y administración de empresas de minería, finanzas y logística.</p>
+  <div class="cta"><a class="btn" href="#contacto">Solicitar diagnóstico</a><a class="btn ghost" href="#soluciones">Ver demos</a></div>
+ </div>
+ <aside class="vis" aria-label="Ejemplo de resultado">
+  <h3>Conciliación de más de 500 comprobantes</h3>
+  <div class="row"><span><b>Proceso manual</b><b>45 min</b></span><i style="width:100%"></i></div>
+  <div class="row k"><span><b>Con Kore Automations</b><b>10 segundos</b></span><i></i></div>
+  <small>Resultado de nuestro caso de conciliación de cobranzas.</small>
+ </aside>
+</div></section>
+
+<section class="alt" style="padding-block:40px"><div class="wrap"><div class="stats">
+ <div><b>500+</b><span>comprobantes conciliados en una sola ejecución</span></div>
+ <div><b>45 min → 10 s</b><span>tiempo de una conciliación en nuestro caso de prueba</span></div>
+ <div><b>4</b><span>líneas de solución: activos, finanzas, logística y a medida</span></div>
+ <div><b>NDA</b><span>firmado antes de revisar tus archivos</span></div>
+</div></div></section>
+
+<section id="problemas"><div class="wrap">
+ <div class="head"><h2>Lo que dejas de perder cuando automatizas</h2><p class="lead">Los cuatro problemas operativos que resolvemos con más frecuencia.</p></div>
+ <div class="grid4">
+  <div class="card pic"><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Medidor de horas y certificado de calibración"><use href="#s1"/></svg></div><div class="b"><h3>Control operativo y maquinaria</h3><p>Evita pérdidas por partes mal llenados, horas mal cobradas y equipos detenidos por calibración vencida.</p></div></div>
+  <div class="card pic"><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Extracto bancario conciliado con facturas"><use href="#s2"/></svg></div><div class="b"><h3>Conciliación sin errores de digitación</h3><p>Cruza extractos, facturas y detracciones en segundos y reduce los días de mora.</p></div></div>
+  <div class="card pic"><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Camión de flota con ruta controlada"><use href="#s3"/></svg></div><div class="b"><h3>Viáticos y flotas bajo control</h3><p>Detecta sobrecostos de peajes, viáticos y combustible a partir de los comprobantes.</p></div></div>
+  <div class="card pic"><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Aplicación a medida con código"><use href="#s4"/></svg></div><div class="b"><h3>Herramientas a tu medida</h3><p>Aplicaciones listas para usar, construidas con tus archivos, columnas y reglas.</p></div></div>
+ </div>
+</div></section>
+
+<section class="alt" id="soluciones"><div class="wrap">
+ <div class="head"><h2>Nuestras soluciones</h2><p class="lead">Elige un módulo y selecciona cada solución para ver su detalle y su demostración.</p></div>
+ <div class="tabs" role="tablist" aria-label="Módulos de soluciones" id="tabs"></div>
+ <div class="mod" id="mod" role="tabpanel"></div>
+</div></section>
+
+<section id="casos"><div class="wrap">
+ <div class="head"><h2>Casos de uso demostrados</h2><p class="lead">Así se ve la automatización aplicada a procesos reales.</p></div>
+ <div class="cases">
+  <article class="card pic card case big"><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Conciliación masiva de facturas"><use href="#s2"/></svg></div><div class="b"><h3>Conciliación masiva de facturas</h3><p>Procesa más de 500 comprobantes de pago, calcula los días de mora y genera un reporte consolidado por cliente en el mismo archivo Excel.</p><div class="res">45 min → 10 segundos</div><p>Prioriza la cobranza diaria y elimina los errores de digitación.</p><a class="go" href="#soluciones" data-go="1:0">Ver la demo</a></div></article>
+  <article class="card pic card case"><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Alertas de calibración"><use href="#s1"/></svg></div><div class="b"><h3>Alertas de calibración</h3><p>Detecta los equipos con certificado por vencer y entrega la lista de acciones antes de una parada.</p><a class="go" href="#soluciones" data-go="0:1">Ver la demo</a></div></article>
+  <article class="card pic card case"><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Rendición de viáticos"><use href="#s3"/></svg></div><div class="b"><h3>Rendición de viáticos</h3><p>Lee los comprobantes y valida su consistencia tributaria para acelerar la rendición.</p><a class="go" href="#soluciones" data-go="2:0">Ver la demo</a></div></article>
+ </div>
+ <p class="note">Estos casos se muestran con datos de prueba. Por confidencialidad no publicamos información de clientes.</p>
+</div></section>
+
+<section class="alt" id="metodologia"><div class="wrap">
+ <div class="head"><h2>Cómo trabajamos</h2><p class="lead">Un proceso ordenado para cuidar tu información y asegurar resultados.</p></div>
+ <ol class="steps">
+  <li><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Análisis del proceso actual"><use href="#s5"/></svg></div><h3>Diagnóstico</h3><p>Mapeamos cómo se hace hoy el proceso e identificamos dónde se pierde tiempo.</p></li>
+  <li><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Diagrama de reglas de negocio"><use href="#s6"/></svg></div><h3>Diseño de reglas</h3><p>Definimos contigo los criterios de negocio, los datos y la seguridad necesarios.</p></li>
+  <li><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Código validado con tus datos"><use href="#s7"/></svg></div><h3>Desarrollo y validación</h3><p>Construimos la solución y comprobamos su precisión con tus propios datos.</p></li>
+  <li><div class="artbox"><svg class="art" viewBox="0 0 320 180" role="img" aria-label="Escudo de protección y soporte"><use href="#s8"/></svg></div><h3>Entrega y acompañamiento</h3><p>Instalamos la herramienta, capacitamos a tu equipo y damos seguimiento.</p></li>
+ </ol>
+</div></section>
+
+<section id="nosotros"><div class="wrap about">
+ <div class="who"><div class="av" aria-hidden="true">AR</div><h3>Axel Rosello</h3><p>Fundador de Kore Automations</p><p>Desarrollador de soluciones de automatización para procesos de finanzas, cobranzas y operaciones.</p></div>
+ <div>
+  <h2>Quiénes somos</h2>
+  <p class="lead">Somos un equipo especializado en convertir tareas repetitivas en herramientas simples de usar, diseñadas alrededor de cómo ya trabaja tu empresa.</p>
+  <h3>Misión</h3><p class="lead" style="margin-top:0">Liberar el tiempo de los equipos de finanzas y operaciones con automatizaciones precisas, seguras y fáciles de adoptar.</p>
+  <h3>Cómo trabajamos</h3>
+  <ul><li>Nos adaptamos a tus formatos; no te pedimos cambiar tus archivos.</li><li>Validamos cada resultado con tus datos antes de entregar.</li><li>Cuidamos tu información con confidencialidad desde el primer contacto.</li><li>Te acompañamos después de la entrega.</li></ul>
+ </div>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap" style="max-width:820px">
+ <div class="head"><h2>Preguntas frecuentes</h2></div>
+ <details><summary>¿Cuánto tarda un proyecto?</summary><p>Depende del alcance y de las necesidades de tu operación. Tras el diagnóstico te entregamos un plazo claro y un plan de trabajo.</p></details>
+ <details><summary>¿Cómo se protege mi información?</summary><p>Firmamos un acuerdo de confidencialidad (NDA) antes de revisar tus archivos. Las herramientas se ejecutan en tus propios equipos, por lo que tu información permanece en tu entorno.</p></details>
+ <details><summary>¿Qué necesito para usarlo? ¿Funciona con mi ERP?</summary><p>Te acompañamos con la instalación en tus equipos. Si trabajas con un ERP como Odoo o SAP, desarrollamos una solución específica para esa tarea, sin que tengas que cambiar de sistema.</p></details>
+ <details><summary>¿Qué soporte recibo después de la entrega?</summary><p>Damos seguimiento a la herramienta y atendemos cualquier incidencia que se presente, para que tu equipo trabaje con tranquilidad.</p></details>
+ <details><summary>¿Cómo se cobra?</summary><p>Cada proyecto se cotiza con un precio cerrado según su alcance, y puedes sumar un plan mensual opcional de soporte y mejoras.</p></details>
+</div></section>
+
+<section id="contacto"><div class="wrap contact">
+ <div>
+  <h2>Cuéntanos qué proceso quieres automatizar</h2>
+  <p class="lead">Agenda un diagnóstico y evaluamos tu caso. Respondemos a tu correo corporativo.</p>
+  <div class="nda"><svg class="i" style="flex:none"><use href="#e"/></svg><div><b>Acuerdo de confidencialidad (NDA)</b><p>Protegemos la información de tu empresa desde la primera conversación.</p></div></div>
+  <p>Escríbenos: <a href="mailto:contacto.koreautomations@gmail.com">contacto.koreautomations@gmail.com</a></p>
+ </div>
+ <form id="f" action="https://formspree.io/f/xjyrbgdd" method="POST">
+  <label>Nombre completo<input name="nombre" autocomplete="name" required></label>
+  <label>Correo corporativo<input type="email" name="email" autocomplete="email" required></label>
+  <label>Empresa y cargo<input name="empresa" autocomplete="organization" required></label>
+  <label>Proceso que quieres automatizar<textarea name="proceso" required></textarea></label>
+  <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label class="chk"><input type="checkbox" name="consentimiento" required><span>Acepto el tratamiento de mis datos según la <button type="button" id="pv" style="background:none;border:0;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit;padding:0">Política de privacidad</button>.</span></label>
+  <button class="btn" type="submit">Solicitar diagnóstico</button>
+  <p id="st" role="status" aria-live="polite"></p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><img src="LOGO.jpg" alt="Kore Automations" width="145" height="52"><p>Automatización de procesos y software a medida para empresas de minería, finanzas y logística.</p></div>
+  <div><h3>Contacto</h3><ul><li class="fm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg><a href="mailto:contacto.koreautomations@gmail.com">contacto.koreautomations@gmail.com</a></li><li>Atención a empresas en todo el Perú</li><li>Evaluación bajo acuerdo de confidencialidad (NDA)</li></ul></div>
+  <div><h3>Soluciones</h3><ul><li><a href="#soluciones" data-go="0:0">Activos críticos y minería</a></li><li><a href="#soluciones" data-go="1:0">Conciliación y finanzas</a></li><li><a href="#soluciones" data-go="2:0">Cadena de suministros</a></li><li><a href="#soluciones" data-go="3:0">Soluciones a medida</a></li></ul></div>
+  <div><h3>Enlaces</h3><ul><li><a href="#inicio">Inicio</a></li><li><a href="#casos">Casos de uso</a></li><li><a href="#metodologia">Metodología</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+ </div>
+ <div class="fb"><span>© <span id="y">2026</span> Kore Automations. Todos los derechos reservados.</span><button id="pv2" style="background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;text-decoration:underline">Política de privacidad</button></div>
+</div></footer>
+
+<dialog id="priv"><h2>Política de privacidad</h2>
+<p><b>Responsable:</b> Kore Automations, contacto: contacto.koreautomations@gmail.com.</p>
+<p><b>Datos y finalidad:</b> recopilamos nombre, correo, empresa y descripción del proceso únicamente para responder tu solicitud y evaluar tu caso.</p>
+<p><b>Conservación y terceros:</b> conservamos los datos mientras dure la relación comercial. El formulario es procesado por Formspree. No vendemos tus datos.</p>
+<p><b>Tus derechos:</b> conforme a la Ley N.º 29733, puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos escribiendo a nuestro correo.</p>
+<p><b>Analítica y cookies:</b> solo usamos analítica si aceptas el aviso de cookies.</p>
+<button class="btn" onclick="priv.close()">Cerrar</button></dialog>
+
+<div id="ck" role="dialog" aria-label="Aviso de cookies"><p>Usamos analítica para entender cuántas personas visitan el sitio. ¿Aceptas?</p><button class="btn" id="ok">Aceptar</button><button class="btn ghost" id="no">Rechazar</button></div>
+
+<script>
+/* CONFIGURACIÓN: agrega aquí el nombre real de cada video (carpeta assets/). "" = muestra "Demo disponible bajo solicitud". */
+const MODS=[
+{t:"Activos críticos y minería",h:"Gestión de activos críticos y operaciones mineras",p:"¿Alquilas maquinaria o instrumentos y pierdes horas cuadrando partes de campo, calculando horómetros a mano o parando por certificados vencidos?",s:"Reunimos los reportes de campo, liquidamos el alquiler exacto por horas de uso y te avisamos antes de que venza una calibración. Se integra a lo que ya usas.",u:[
+ ["1.1","Horómetros y tarifas","Calcula alquileres y horas trabajadas de forma automática, sin hojas manuales.","assets/demo-modulo1-Mina.mp4"],
+ ["1.2","Alertas de calibración y mantenimiento","Avisos preventivos antes del vencimiento de equipos para evitar paradas en mina o planta.","assets/demo-calibracion.mp4"],
+ ["1.3","Consolidación de partes de campo","Reúne los partes diarios en un solo reporte, listo para revisar y liquidar.","assets/demo-partes.mp4"]]},
+{t:"Conciliación y finanzas",h:"Conciliación, finanzas y cobranzas masivas",p:"¿Tus cuentas por cobrar se retrasan, pierdes jornadas cruzando extractos contra facturas o tus clientes postergan pagos por falta de seguimiento?",s:"Cruzamos tus extractos bancarios con la facturación en segundos, ordenamos la cobranza y te mostramos el estado de cada cliente.",u:[
+ ["2.1","Conciliación bancaria automática","Cruza extractos bancarios y registros contables o de tu ERP en segundos.","assets/demo-cobranzas.mp4"],
+ ["2.2","Seguimiento y recordatorios de cobranza","Prioriza a quién cobrar cada día y prepara los avisos a tus clientes.","assets/demo-cobranzas-2.mp4"],
+ ["2.3","Validación de comprobantes","Revisa de forma masiva que los comprobantes electrónicos sean válidos.","assets/demo-facturas.mp4"]]},
+{t:"Cadena de suministros",h:"Cadena de suministros, viáticos y control logístico",p:"¿Tienes rendiciones de viáticos sin sustento, sobrecostos de peajes o poca trazabilidad en los vales de combustible de tu flota?",s:"Leemos los comprobantes con inteligencia artificial, validamos su consistencia tributaria y comparamos el kilometraje con el consumo de combustible.",u:[
+ ["3.1","Rendición de viáticos","Lee tickets y facturas y valida su información de inmediato.","assets/demo-logistica.mp4"],
+ ["3.2","Auditoría de combustible y peajes","Detecta desviaciones y sobrecostos en ruta.","assets/demo-combustible.mp4"],
+ ["3.3","Control de stock y almacenes","Mantén el inventario actualizado y trazable.","assets/demo-stock.mp4"]]},
+{t:"Soluciones a medida",h:"Soluciones a medida y desarrollo personalizado",p:"¿Cada área usa sus propios formatos de Excel, reportes, nomenclaturas y reglas de cálculo, y ningún software estándar se adapta sin obligar a tu equipo a cambiar su forma de trabajar?",s:"Nos adaptamos a la realidad de tu operación. Diseñamos y construimos <b>sistemas ejecutables a la medida</b> de tus archivos, criterios de negocio y tareas diarias, automatizando de principio a fin lo que hoy se hace manualmente.",cards:[
+ ['<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',"Adaptado a tus formatos","Leemos tus archivos Excel, CSV, PDF o reportes tal como los descarga tu sistema o como los llena tu equipo, sin exigir plantillas rígidas ni cambiar tus columnas actuales."],
+ ['<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',"Ejecutables listos para usar","Entregamos aplicaciones de escritorio intuitivas que se abren en un clic, diseñadas para las tareas operativas de tu equipo y sin curvas de aprendizaje complejas."],
+ ['<circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>',"Reglas de negocio propias","Programamos tus validaciones, cruces, tolerancias, cálculos y reportes consolidados bajo los criterios reales de tu empresa, reduciendo errores y horas de trabajo repetitivo."]]}];
+const $=s=>document.querySelector(s),tabs=$("#tabs"),mod=$("#mod");let M=0,S=0;
+function paint(){
+ tabs.innerHTML=MODS.map((m,i)=>`<button role="tab" aria-selected="${i==M}" data-m="${i}">Módulo ${i+1}: ${m.t}</button>`).join("");
+ const m=MODS[M],u=m.u&&m.u[S];
+ const hd=`<h3>${m.h}</h3><p class="ps"><b>El problema:</b> ${m.p}<br><b>Nuestra solución:</b> ${m.s}</p>`;
+ if(m.cards){mod.innerHTML=hd+`<div class="g3">${m.cards.map(c=>`<div class="card"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${c[0]}</svg></span><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join("")}</div><div class="ctab"><h3>¿Tienes un proceso repetitivo que no encaja en ningún módulo anterior?</h3><p>Cuéntanos qué archivos manejas y qué resultado final necesitas. Evaluamos tu flujo bajo acuerdo de confidencialidad (NDA) y diseñamos la herramienta exacta para tu operación.</p><a class="btn" href="#contacto">Solicitar evaluación a medida</a></div>`;return}
+ mod.innerHTML=hd+`<div class="split"><div class="subs">${m.u.map((x,i)=>`<button class="sub" aria-pressed="${i==S}" data-s="${i}"><em>${x[0]}</em><div><strong>${x[1]}</strong><span>${x[2]}</span></div></button>`).join("")}</div><div class="det"><h4>${u[0]} ${u[1]}</h4>${u[3]?`<video controls preload="metadata" playsinline aria-label="Demostración: ${u[1]}"><source src="${u[3]}" type="video/mp4">Tu navegador no admite video.</video>`:`<div class="nov">Demo disponible bajo solicitud.<br>Te la mostramos en tu diagnóstico.</div>`}<p>${u[2]}</p><a class="btn" href="#contacto">Solicitar diagnóstico de esta solución</a></div></div>`;
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-m]"),s=e.target.closest("[data-s]"),g=e.target.closest("[data-go]");
+ if(t){M=+t.dataset.m;S=0;paint()}
+ if(s){S=+s.dataset.s;paint()}
+ if(g){[M,S]=g.dataset.go.split(":").map(Number);paint()}
+});
+paint();
+const nv=$("#nv"),mb=$("#mb");
+mb.onclick=()=>{const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+nv.onclick=e=>{if(e.target.tagName=="A")nv.classList.remove("open")};
+$("#y").textContent=new Date().getFullYear();
+$("#pv").onclick=$("#pv2").onclick=()=>$("#priv").showModal();
+const f=$("#f"),st=$("#st");
+f.addEventListener("submit",async e=>{e.preventDefault();st.textContent="Enviando…";
+ try{const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+ if(r.ok){f.reset();st.textContent="Gracias. Recibimos tu solicitud y te responderemos por correo."}else throw 0}
+ catch{st.textContent="No pudimos enviar el formulario. Escríbenos a contacto.koreautomations@gmail.com."}});
+/* Analítica: pega tu ID de Google Analytics 4 (G-XXXXXXX). Solo carga si el visitante acepta. */
+const GA="";const ck=$("#ck");let c;try{c=localStorage.getItem("ck")}catch{}
+function ga(){if(!GA)return;const s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA)}
+if(GA){if(c=="1")ga();else if(!c)ck.style.display="flex"}
+$("#ok").onclick=()=>{try{localStorage.setItem("ck","1")}catch{}ck.style.display="none";ga()};
+$("#no").onclick=()=>{try{localStorage.setItem("ck","0")}catch{}ck.style.display="none"};
+</script>
+</body>
+</html>
