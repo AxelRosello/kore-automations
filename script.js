@@ -94,11 +94,16 @@ document.addEventListener('DOMContentLoaded', () => {
         card.classList.add('active');
 
         const videoSrc = card.dataset.video;
+        const videoPoster = card.dataset.poster;
         const videoTitle = card.dataset.title;
         const videoDesc = card.dataset.desc;
 
         if (titleEl && videoTitle) titleEl.textContent = videoTitle;
         if (descEl && videoDesc) descEl.textContent = videoDesc;
+
+        if (videoEl && videoPoster) {
+          videoEl.poster = videoPoster;
+        }
 
         if (videoEl && sourceEl && videoSrc) {
           sourceEl.src = videoSrc;
@@ -164,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-function openVideoModal(videoSrc, title) {
+function openVideoModal(videoSrc, title, posterSrc) {
   const modal = document.getElementById('videoModal');
   const modalVideo = document.getElementById('modalVideoPlayer');
   const modalSource = document.getElementById('modalVideoSource');
@@ -173,6 +178,7 @@ function openVideoModal(videoSrc, title) {
   if (!modal || !modalVideo || !modalSource) return;
 
   if (modalTitle && title) modalTitle.textContent = title;
+  if (posterSrc) modalVideo.poster = posterSrc;
   modalSource.src = videoSrc;
   modalVideo.load();
   modal.classList.add('active');
