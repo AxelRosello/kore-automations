@@ -310,7 +310,7 @@ const MODS=[
  ["2.1","Conciliación bancaria automática","Cruza extractos bancarios y registros contables o de tu ERP en segundos.","assets/demo-cobranzas.mp4","posters/modulo-2.1-conciliacion.jpeg"],
  ["2.2","Seguimiento y recordatorios de cobranza","Prioriza a quién cobrar cada día y prepara los avisos a tus clientes.","assets/demo-cobranzas-2.mp4","posters/modulo-2.2-seguimiento.jpeg"],
  ["2.3","Validación de comprobantes","Revisa de forma masiva que los comprobantes electrónicos sean válidos.","assets/demo-facturas.mp4","posters/modulo-2.3-validacion.jpeg"]]},
-{t:"Cadena de suministros",h:"Cadena de suministros, viáticos y control logístico",p:"¿Tienes rendiciones de viáticos sin sustento, sobrecostos de peajes o poca trazabilidad en los vales de combustible de tu flota?",s:"Leemos los comprobantes con inteligencia artificial, validamos su consistencia tributaria y comparamos el kilometraje con el consumo de combustible.",u:[
+{t:"Cadena de suministros",h:"Cadena de suministros, viáticos y control logístico",p:"¿Tienes rendiciones de viáticos sin sustento, sobrecostos de peajes o poca trazabilidad en los vales de combustible de tu flota?",s:"Lectura automática de comprobantes, validamos su consistencia tributaria y comparamos el kilometraje con el consumo de combustible.",u:[
  ["3.1","Rendición de viáticos","Lee tickets y facturas y valida su información de inmediato.","assets/demo-logistica.mp4","posters/modulo-3.1-rendicion.jpeg"],
  ["3.2","Auditoría de combustible y peajes","Detecta desviaciones y sobrecostos en ruta.","assets/demo-combustible.mp4","posters/modulo-3.2-auditoria.jpeg"],
  ["3.3","Control de stock y almacenes","Mantén el inventario actualizado y trazable.","assets/demo-stock.mp4","posters/modulo-3.3-control.jpeg"]]},
@@ -344,7 +344,7 @@ f.addEventListener("submit",async e=>{e.preventDefault();st.textContent="Enviand
  if(r.ok){f.reset();st.textContent="Gracias. Recibimos tu solicitud y te responderemos por correo."}else throw 0}
  catch{st.textContent="No pudimos enviar el formulario. Escríbenos a contacto.koreautomations@gmail.com."}});
 /* Analítica: pega tu ID de Google Analytics 4 (G-XXXXXXX). Solo carga si el visitante acepta. */
-const GA="";const ck=$("#ck");let c;try{c=localStorage.getItem("ck")}catch{}
+const GA="G-N6S05KKWZQ";const ck=$("#ck");let c;try{c=localStorage.getItem("ck")}catch{}
 function ga(){if(!GA)return;const s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA)}
 if(GA){if(c=="1")ga();else if(!c)ck.style.display="flex"}
 $("#ok").onclick=()=>{try{localStorage.setItem("ck","1")}catch{}ck.style.display="none";ga()};
